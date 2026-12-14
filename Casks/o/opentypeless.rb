@@ -1,27 +1,19 @@
 cask "opentypeless" do
-  version "1.1.50"
-  sha256 "ebc9f56748d961361445f0962b62793ce5cba47d357ead53f5a31c1a3bcb375e"
+  version "1.1.100"
+  sha256 "5e24e827767e2f929801c874cb550b662edd55183c4b3e927683f735d7855ca0"
 
-  url "https://github.com/tover0314-w/opentypeless/releases/download/v#{version}/OpenTypeless_#{version}_universal.dmg",
-      verified: "github.com/tover0314-w/opentypeless/"
+  url "https://github.com/tover0314-w/opentypeless/releases/download/v#{version}/OpenTypeless_#{version}_universal.dmg"
   name "OpenTypeless"
-  desc "AI voice input, rewriting, and voice Q&A tool"
+  desc "Desktop dictation with configurable speech providers"
   homepage "https://www.opentypeless.com/"
 
-  livecheck do
-    url "https://github.com/tover0314-w/opentypeless"
-    strategy :github_latest
-  end
-
-  depends_on macos: :catalina
+  depends_on :macos
 
   app "OpenTypeless.app"
 
   zap trash: [
     "~/Library/Application Support/com.opentypeless.app",
     "~/Library/Caches/com.opentypeless.app",
-    "~/Library/Caches/opentypeless",
     "~/Library/WebKit/com.opentypeless.app",
-    "~/Library/WebKit/opentypeless",
   ]
 end
